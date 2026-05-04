@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { newArrivals, topSelling, reviews } from "@/lib/data";
@@ -39,6 +40,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
   // Use React.use to unwrap the params promise (Next 15+ convention, React 19)
   const resolvedParams = React.use(params);
   const { slug } = resolvedParams;
+  const router = useRouter();
 
   const [activeImage, setActiveImage] = useState(0);
   const [activeColor, setActiveColor] = useState(0);
@@ -186,7 +188,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                   </button>
                 </div>
-                <button className={styles.addToCartBtn}>
+                <button 
+                  className={styles.addToCartBtn}
+                  onClick={() => router.push('/cart')}
+                >
                   Add to Cart
                 </button>
               </div>

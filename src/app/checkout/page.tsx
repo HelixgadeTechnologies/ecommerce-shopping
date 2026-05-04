@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import styles from "./page.module.css";
@@ -27,7 +28,9 @@ const checkoutItems = [
 ];
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const [paymentMethod, setPaymentMethod] = useState("credit");
+  const [showModal, setShowModal] = useState(false);
 
   const subtotal = checkoutItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   const discount = Math.round(subtotal * 0.20);
@@ -204,7 +207,10 @@ export default function CheckoutPage() {
                 <span className={styles.totalValue}>₦{total}</span>
               </div>
 
-              <button className={styles.placeOrderBtn}>
+              <button 
+                className={styles.placeOrderBtn}
+                onClick={() => setShowModal(true)}
+              >
                 Place Order
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14"></path>
@@ -216,6 +222,30 @@ export default function CheckoutPage() {
           </div>
         </div>
       </main>
+
+      {/* Success Modal */}
+      {showModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
+            <div className={styles.successIcon}>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h2 className={styles.modalTitle}>Purchase Successful!</h2>
+            <p className={styles.modalMessage}>
+              Thank you for your order. We've sent a confirmation email to your inbox.
+            </p>
+            <button 
+              className={styles.backHomeBtn}
+              onClick={() => router.push("/")}
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      )}
+
       <Footer />
     </>
   );
