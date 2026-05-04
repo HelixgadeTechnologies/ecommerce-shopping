@@ -1,0 +1,227 @@
+/* ============================================
+   Footer Component Styles
+   ============================================ */
+
+.footer {
+  background: var(--color-surface-alt);
+  padding-top: var(--space-20);
+  margin-top: var(--space-32);
+  position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* --- Newsletter Box --- */
+.newsletterBox {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10) var(--space-12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  right: var(--space-4);
+  max-width: calc(var(--max-width) - 2 * var(--space-4));
+  margin: 0 auto;
+  transform: translateY(-50%);
+}
+
+.newsletterTitle {
+  color: var(--color-text-inverse);
+  font-size: var(--text-4xl);
+  max-width: 500px;
+}
+
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 350px;
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.inputIcon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: none;
+  padding: 0 var(--space-4) 0 44px;
+  background: var(--color-surface);
+}
+
+.submitBtn {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 500;
+  transition: opacity var(--transition-fast);
+}
+
+.submitBtn:hover {
+  opacity: 0.9;
+}
+
+/* --- Links Grid --- */
+.grid {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brandCol {
+  max-width: 250px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: inline-block;
+  margin-bottom: var(--space-4);
+}
+
+.brandDesc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+  line-height: var(--leading-relaxed);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.socialLink:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+
+.linkGroup {
+  display: flex;
+  gap: var(--space-12);
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.linkCol {
+  min-width: 120px;
+}
+
+.colTitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-5);
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footerLink {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.footerLink:hover {
+  color: var(--color-primary);
+}
+
+/* --- Bottom --- */
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) 0;
+}
+
+.copyright {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-sm);
+}
+
+.payments {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.paymentIcon {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .newsletterBox {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-6);
+  }
+  .newsletterTitle {
+    font-size: var(--text-3xl);
+  }
+  .newsletterForm {
+    max-width: 100%;
+  }
+  .grid {
+    flex-direction: column;
+  }
+  .linkGroup {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .bottom {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

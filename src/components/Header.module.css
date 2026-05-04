@@ -1,0 +1,150 @@
+/* ============================================
+   Header Component Styles
+   ============================================ */
+
+.wrapper {
+  position: relative;
+  z-index: var(--z-sticky);
+}
+
+/* --- Top Banner --- */
+.topBar {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  position: relative;
+  font-size: var(--text-sm);
+}
+
+.topBarContent {
+  text-align: center;
+}
+
+.topBarLink {
+  text-decoration: underline;
+  font-weight: 500;
+  margin-left: var(--space-1);
+}
+
+.closeTopBar {
+  position: absolute;
+  right: var(--space-4);
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Main Header --- */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.leftNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mobileMenu {
+  display: none;
+}
+
+/* --- Logo --- */
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+/* --- Navigation --- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+}
+
+/* --- Search Bar --- */
+.searchBar {
+  flex: 1;
+  max-width: 500px;
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  height: 48px;
+}
+
+.searchIcon {
+  margin-right: var(--space-2);
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: var(--text-base);
+}
+
+/* --- Actions --- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mobileSearch {
+  display: none;
+}
+
+.actionLink {
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .nav {
+    display: none;
+  }
+  .searchBar {
+    display: none;
+  }
+  .mobileMenu {
+    display: block;
+  }
+  .mobileSearch {
+    display: block;
+  }
+}
